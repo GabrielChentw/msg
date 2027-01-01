@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#ffffff">
+<title>你有 1 則新訊息</title>
+<meta name="claude:search" content="一張手機版電子生日卡。點開聊天裡的照片後先播放惡作劇的假駭客動畫，再點直式信封，閱讀穿插照片的長信。簡約淺色風格，明體字，有生日快樂歌。">
+<meta property="og:title" content="你有 1 則新訊息">
+<meta property="og:description" content="點開查看">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC:wght@400&family=Noto+Serif+TC:wght@500&display=swap">
+
+<script>
+/* ============================================================
+   要改的內容都在這裡。改引號裡面的字就好。
+   照片放進 photos 資料夾，檔名對應下面的 src。
+   ============================================================ */
+const CARD = {
+  envelopeName: "爸爸",               // 信封中間的收件人
+  hackLines: [                        // 駭客畫面上的警告
+    "你的盆栽被偷走",
+    "你的滑雪裝備被盜走",
+    "你的銀行帳密被盜走"
+  ],
+  safeLine: "盆栽、滑雪裝備、銀行帳密都還在。",
+  title: "爸，生日快樂！",
+  letter: [
+    "爸爸生日快樂啦！不知道你的退休生活開不開心呢，看起來是挺愜意的。這次想說用不一樣的方式祝福你，希望你能身體健康，一直一直看著我前進，支持我。",
+    "我想透過這個一年一度的機會跟你說一些話。",
+    "還記得前陣子我在跟 Yoyo 分享我的童年回憶，打開了你的 FB，看以前你幫我記錄的照片，想起了以前你和我一起完成的種種回憶。很謝謝爸爸你這樣子栽培我，你的教育很成功，讓我現在成為了勇敢面對問題並解決的人。",
+    "就像是拿著木劍指著對手，在把對手擊敗之前，我絕不輕易後退。在以前，是爸爸你嚴厲的眼神讓我不敢後退，我怕我退了下場會被罵。但現在，這段回憶變成了助力，讓我習慣面對壓力。",
+    "再來，你讓我成為了追求群體中最強的人。在以前，為了讓你滿意，我會努力在足球場上拚盡全力，只求你的一句讚美，竭盡全力地射門，只為了不被你笑只會踢小便球。但因為有這段回憶，讓我知道只有成為更好更強的人才會被注意，而持續精進自己。",
+    "又或是小時候我很喜歡開車，你知道之後買了兩台給我，還是我最喜歡的法拉利。你知道我喜歡踢球，會帶我去找最好的球隊，希望我可以得到贏球的成就感。",
+    "你願意陪著我到處去比機器人，願意為了這個小孩子的把戲熬夜，讓我先睡覺，當我最好的教練。直到現在，EV3 機器人的運轉聲還停留在我的腦袋，我想我一輩子都忘不了。",
+    "你也讓我知道，所有事情口說無憑，要付諸行動，要對自己愛的人好，也要珍惜自己擁有的。你讓我知道感恩的重要性，就像當我拿到第一個耳機，我需要寫心得一樣。在當時看的種種壓力和麻煩，到現在來看，我真的真的好感謝你對我的用心栽培。",
+    "你對我的好我會永遠永遠地放在心中，我也會拚盡全力地證明給你看，你的努力沒有白費。",
+    "Your kids are aggressive，我會帶著你的期待去爭取我想要的未來以及人生。"
+  ],
+  // after: 照片放在信的第幾段後面；沒寫 after 的會排在信的最後
+  photos: [
+    { src: "photos/1.jpg", caption: "絕不輕易後退", after: 4 },
+    { src: "photos/2.jpg", caption: "101 年縣長盃，冠軍！", after: 6 },
+    { src: "photos/hacked.png", caption: "2017，哥斯大黎加", after: 7 },
+    { src: "photos/3.jpg", caption: "我和爸爸" }
+  ],
+  closing: "你是個成功的爸爸，我愛你，爸爸。",
+  signature: "最愛你的猴子"
+};
+</script>
+
+<style>
+:root {
+  --bg: #f4f6f5;
+  --ink: #1b2420;
+  --soft: #5d6963;
+  --pine: #2c5545;
+  --term: #4dff88;
+  --sans: "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", system-ui, sans-serif;
+  --hand: "LXGW WenKai TC", "Kaiti TC", "BiauKai", var(--sans);
+  --serif: "Noto Serif TC", "Songti TC", "PMingLiU", serif;
+}
+* { box-sizing: border-box; margin: 0; }
+html { -webkit-text-size-adjust: 100%; }
+body { background: var(--ink); color: var(--ink); font-family: var(--sans); line-height: 1.6; }
+body.light { background: var(--bg); }
+button { font: inherit; color: inherit; border: 0; background: none; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+button:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
+[hidden] { display: none !important; }
+
+.screen {
+  min-height: 100vh; min-height: 100dvh;
+  padding: max(24px, env(safe-area-inset-top)) 24px max(24px, env(safe-area-inset-bottom));
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+}
+
+/* 1. 聊天畫面 */
+#inbox { min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column; background: #fff; color: #111; font-size: 17px; line-height: 1.45; }
+#inbox header { display: flex; align-items: center; gap: 12px; padding: max(12px, env(safe-area-inset-top)) 16px 12px; border-bottom: 1px solid #e4e4e4; }
+#inbox header svg { width: 40px; height: 40px; flex: none; }
+#inbox header b { display: block; font-weight: 600; }
+#inbox header small { font-size: 13px; color: #717171; }
+#thread { flex: 1; display: flex; flex-direction: column; justify-content: flex-end; align-items: flex-start; gap: 4px; padding: 16px 12px; }
+#thread time { align-self: center; font-size: 13px; color: #717171; margin-bottom: 12px; }
+#thread p { max-width: 78%; padding: 9px 14px; border-radius: 18px; background: #ececee; }
+#start { position: relative; width: 62%; max-width: 260px; aspect-ratio: 3 / 4; padding: 0; margin-top: 2px; border-radius: 18px; overflow: hidden; color: #fff; }
+#start img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; filter: blur(13px) brightness(.8); transform: scale(1.15); }
+#start span { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; font-size: 16px; }
+#start svg { width: 52px; height: 52px; }
+#start .arc { stroke-dasharray: 145; }
+.loading .arc { stroke-dashoffset: 105; transform-origin: 50% 50%; animation: spin .9s linear infinite; }
+.loading .arrow { opacity: 0; }
+@keyframes spin { to { transform: rotate(1turn); } }
+#typebar { display: flex; padding: 8px 12px max(12px, env(safe-area-inset-bottom)); }
+#typebar span { flex: 1; padding: 8px 16px; border: 1px solid #dadada; border-radius: 20px; color: #8a8a8a; font-size: 16px; }
+
+/* 2. 假駭客 */
+#hack {
+  position: fixed; inset: 0; z-index: 5; overflow: hidden; background: #030805; color: var(--term);
+  display: block; padding-top: max(32px, env(safe-area-inset-top));
+  font: 15px/1.7 ui-monospace, Menlo, Consolas, "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", monospace;
+}
+#hack::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: repeating-linear-gradient(rgba(0,0,0,.28) 0 1px, transparent 1px 4px);
+}
+#log { height: 100%; overflow: hidden; }
+#log div { min-height: 1.7em; white-space: pre-wrap; overflow-wrap: anywhere; }
+#log .warn { color: #ff6257; font-size: 21px; font-weight: 700; }
+#log .cmd { color: #fff; }
+#log div:last-child::after { content: "█"; animation: blink 1s steps(2) infinite; }
+#breach { position: absolute; inset: 0; background: #000; color: #fff; }
+#breach img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; filter: saturate(.45) contrast(1.15) brightness(.72); }
+#breach .cut { filter: saturate(2.2) contrast(1.3) brightness(.85) hue-rotate(150deg); animation: cut 1.5s steps(1) infinite; }
+#breach .cut + .cut { filter: saturate(2) contrast(1.3) brightness(.9) hue-rotate(-50deg); animation-delay: -.7s; }
+#breach div { position: absolute; left: 0; right: 0; bottom: 0; padding: 140px 28px max(64px, env(safe-area-inset-bottom)); background: linear-gradient(transparent, rgba(0,0,0,.88) 62%); }
+#breach strong { display: block; font: 700 clamp(34px, 10.5vw, 54px)/1.3 var(--sans); animation: split 1.5s steps(1) infinite; }
+#breach span { display: block; margin-top: 8px; font: 18px/1.6 var(--sans); color: #d3d8d5; }
+@keyframes cut {
+  0% { clip-path: inset(18% 0 74% 0); transform: translateX(-22px); }
+  12% { clip-path: inset(47% 0 41% 0); transform: translateX(28px); }
+  24% { clip-path: inset(66% 0 31% 0); transform: translateX(-36px); }
+  36%, 62% { clip-path: inset(100% 0 0 0); transform: none; }
+  63% { clip-path: inset(33% 0 62% 0); transform: translateX(16px); }
+  78%, 100% { clip-path: inset(100% 0 0 0); transform: none; }
+}
+@keyframes split {
+  0% { transform: translateX(-5px); text-shadow: 4px 0 #f0324b, -4px 0 #24d3ee; }
+  20%, 62% { transform: none; text-shadow: 1px 0 #f0324b, -1px 0 #24d3ee; }
+  63% { transform: translateX(4px); text-shadow: -5px 0 #f0324b, 5px 0 #24d3ee; }
+  78%, 100% { transform: none; text-shadow: 1px 0 #f0324b, -1px 0 #24d3ee; }
+}
+.shake { animation: shake .4s steps(4) 2; }
+@keyframes blink { 50% { opacity: 0; } }
+@keyframes shake { 25% { transform: translate(-8px, 4px); } 75% { transform: translate(8px, -4px); } }
+
+.tear { position: fixed; inset: 0; animation: tear .9s steps(1) both; }
+@keyframes tear {
+  0% { transform: translateX(-14px) skewX(5deg); clip-path: inset(0 0 42% 0); }
+  20% { transform: translateX(18px); clip-path: inset(30% 0 8% 0); }
+  40% { transform: scaleY(1.25) translateX(-8px); clip-path: inset(46% 0 0 0); filter: hue-rotate(120deg) contrast(2); }
+  60% { transform: translateX(24px) skewX(-12deg); clip-path: inset(12% 0 55% 0); }
+  80% { transform: scaleY(.04); clip-path: none; filter: brightness(3); }
+  100% { transform: scale(0); }
+}
+#shots { position: absolute; inset: 0; background: #030805; }
+#shots i { position: absolute; inset: 0; background: center / cover; filter: grayscale(1) contrast(1.2) sepia(1) hue-rotate(75deg) saturate(4) brightness(.8); }
+#shots b { position: absolute; left: 0; right: 0; bottom: 0; padding: 16px 24px max(28px, env(safe-area-inset-bottom)); background: #030805; white-space: pre-line; }
+#dead { position: absolute; inset: 0; background: #000; z-index: 2; }
+
+/* 3. 直式標準信封 */
+#reveal { position: fixed; inset: 0; overflow: hidden; background: #cfd5d1; justify-content: space-evenly; animation: fade .6s both; }
+#reveal .say { align-self: stretch; max-width: 360px; width: 100%; margin: 0 auto; transition: opacity .3s; }
+#reveal h1 { font: 500 34px/1.3 var(--serif); }
+#safe { margin-top: 6px; font-size: 17px; color: #47524c; }
+#envelope { position: relative; flex: none; height: min(58vh, 470px); aspect-ratio: 12 / 23; padding: 0; transform: rotate(-2deg); }
+#envelope > * { position: absolute; }
+.back { inset: 0; background: #d9d8d2; box-shadow: 0 2px 3px rgba(20,28,24,.18), 0 14px 30px rgba(20,28,24,.16); transition: transform .6s ease-in; }
+.slip { left: 4%; right: 4%; top: 1%; bottom: 3%; background: var(--bg); transition: transform .9s cubic-bezier(.3, .7, .3, 1); }
+.front { inset: 5px 0 0; background: #fdfdfb; transition: transform .6s ease-in; font-family: var(--hand); color: #20242c; }
+.front > * { position: absolute; }
+.zip { top: 3.5%; right: 6%; display: flex; gap: 3px; }
+.zip i { width: 15px; height: 20px; border: 1.3px solid #cf3a31; }
+.zip i:nth-child(3) { margin-right: 5px; }
+.name { left: 50%; top: 24%; bottom: 7%; width: 33%; transform: translateX(-50%); border: 1.6px solid #cf3a31; writing-mode: vertical-rl; display: flex; align-items: center; justify-content: center; gap: .9em; font-size: 38px; line-height: 1; }
+.name small { font-size: 24px; }
+.from { left: 9%; bottom: 8%; writing-mode: vertical-rl; font-size: 16px; line-height: 1.2; }
+.stamp { left: 6%; top: 3.5%; width: 64px; height: 80px; padding: 5px; background: #fff; filter: drop-shadow(0 0 .6px rgba(0,0,0,.55)); }
+.stamp span { position: absolute; inset: 0; padding: 5px; background: #fff; -webkit-mask: linear-gradient(#000 0 0) content-box, radial-gradient(circle, transparent 2.3px, #000 2.7px) -4px -4px / 8px 8px; mask: linear-gradient(#000 0 0) content-box, radial-gradient(circle, transparent 2.3px, #000 2.7px) -4px -4px / 8px 8px; }
+.stamp { background: none; }
+.stamp img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 40% 20%; }
+.postmark { left: 24%; top: 9%; width: 74px; height: 74px; transform: rotate(-14deg); opacity: .72; }
+#hint { font-size: 17px; color: #2c3631; transition: opacity .3s; }
+.open #hint { opacity: 0; }
+.open .slip { transform: translateY(-46%); }
+.open .say { opacity: 0; }
+.out .back, .out .front { transform: translateY(110vh); }
+.out .slip { transform: rotate(2deg) scale(5); transition: transform .7s .1s ease-in; }
+@keyframes fade { from { opacity: 0; } }
+
+/* 4. 卡片 */
+#card { max-width: 560px; margin: 0 auto; padding: max(112px, env(safe-area-inset-top)) 28px 56px; animation: fade 1.2s both; }
+#card h1 { font: 500 clamp(42px, 12.5vw, 64px)/1.3 var(--serif); margin-bottom: 56px; white-space: pre-line; }
+#letter { font: 500 19px/2 var(--serif); }
+#letter p, #closing { text-wrap: pretty; }
+#letter > * + p { margin-top: 1.3em; }
+figure { margin: 52px -28px; }
+figure img { display: block; width: 100%; height: auto; }
+figure .empty { aspect-ratio: 4 / 3; background: #dde3e0; display: grid; place-items: center; font-size: 18px; }
+figcaption { padding: 14px 28px 0; font-size: 16px; color: var(--soft); }
+#closing { font: 500 27px/1.65 var(--serif); }
+#signature { font: 500 19px var(--serif); text-align: right; padding: 36px 0 72px; }
+#replay { display: block; margin: 0 auto; min-height: 48px; padding: 8px 24px; color: var(--soft); text-decoration: underline; text-underline-offset: 5px; font-size: 16px; }
+#sound { position: absolute; z-index: 4; top: max(16px, env(safe-area-inset-top)); right: 12px; min-height: 48px; padding: 8px 16px; color: var(--soft); font-size: 16px; }
+
+@media (min-width: 617px) { figure { margin-inline: 0; } figcaption { padding-inline: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+</style>
+</head>
+<body>
+
+<main id="inbox">
+  <header>
+    <svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="20" fill="#c9ccd1"/><circle cx="20" cy="15.5" r="6.5" fill="#fff"/><path d="M7.5 33a13 13 0 0 1 25 0A20 20 0 0 1 20 40 20 20 0 0 1 7.5 33z" fill="#fff"/></svg>
+    <div><b>未知的寄件人</b><small>不在你的聯絡人中</small></div>
+  </header>
+  <div id="thread">
+    <time id="now"></time>
+    <p>你好</p>
+    <p>這張照片裡的人是你吧？</p>
+    <button id="start">
+      <img src="photos/hacked.png" alt="">
+      <span><svg viewBox="0 0 52 52" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="26" cy="26" r="23" fill="rgba(0,0,0,.35)" stroke="none"/><circle class="arc" cx="26" cy="26" r="23"/><path class="arrow" d="M26 16v19M18 28l8 8 8-8"/></svg><b id="startLabel">點一下看照片</b></span>
+    </button>
+  </div>
+  <div id="typebar" aria-hidden="true"><span>訊息</span></div>
+</main>
+
+<section id="hack" class="screen" hidden>
+  <div id="log"></div>
+  <div id="shots" hidden><i></i><b></b></div>
+  <div id="breach" hidden>
+    <img src="photos/hacked.png" alt=""><img class="cut" src="photos/hacked.png" alt=""><img class="cut" src="photos/hacked.png" alt="">
+    <div><strong>手機已被入侵</strong><span>所有資料已傳送完畢</span></div>
+  </div>
+  <div id="dead" hidden></div>
+</section>
+
+<section id="reveal" class="screen" hidden>
+  <div class="say"><h1>騙你的啦</h1><p id="safe"></p></div>
+  <button id="envelope" aria-label="打開信封">
+    <span class="back"></span><span class="slip"></span>
+    <span class="front">
+      <span class="stamp"><span><img src="photos/2.jpg" alt=""></span></span>
+      <svg class="postmark" viewBox="0 0 74 74" fill="none" stroke="#2b3440" stroke-width="1.5" aria-hidden="true"><circle cx="37" cy="37" r="34"/><circle cx="37" cy="37" r="23"/><path d="M15 29h44M15 45h44"/><text id="pmDate" x="37" y="41" text-anchor="middle" font-size="10.5" font-family="Arial, sans-serif" fill="#2b3440" stroke="none"></text></svg>
+      <span class="zip"><i></i><i></i><i></i><i></i><i></i></span>
+      <span class="name"><span id="toName"></span><small>收</small></span>
+      <span class="from" id="fromName"></span>
+    </span>
+  </button>
+  <p id="hint">有封信要給你，點信封打開</p>
+</section>
+
+<article id="card" hidden>
+  <h1 id="title"></h1>
+  <div id="letter"></div>
+  <div id="photos"></div>
+  <p id="closing"></p>
+  <p id="signature"></p>
+  <button id="replay">再被駭一次</button>
+</article>
+
+<button id="sound" hidden>關掉音樂</button>
+
+<script>
+const $ = id => document.getElementById(id);
+const wait = ms => new Promise(r => setTimeout(r, ms));
+const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const buzz = p => { try { navigator.vibrate && navigator.vibrate(p); } catch (e) {} };
+
+function show(id) {
+  for (const s of ["inbox", "hack", "reveal", "card"]) $(s).hidden = s !== id;
+  document.body.classList.toggle("light", id === "reveal" || id === "card");
+  document.querySelector('meta[name="theme-color"]').content =
+    { inbox: "#ffffff", hack: "#030805", reveal: "#cfd5d1" }[id] || "#f4f6f5";
+  scrollTo(0, 0);
+}
+
+/* ---------- 聲音：全部用程式產生，不需要音檔 ---------- */
+let audio, musicGain, musicTimer;
+function initAudio() {
+  try {
+    audio = audio || new (window.AudioContext || window.webkitAudioContext)();
+    audio.resume();
+  } catch (e) { audio = null; }
+}
+function tone(freq, at, len, type, vol, out) {
+  if (!audio) return;
+  const o = audio.createOscillator(), g = audio.createGain();
+  o.type = type; o.frequency.value = freq;
+  g.gain.setValueAtTime(0, at);
+  g.gain.linearRampToValueAtTime(vol, at + .015);
+  g.gain.exponentialRampToValueAtTime(.001, at + len);
+  o.connect(g).connect(out || audio.destination);
+  o.start(at); o.stop(at + len + .02);
+}
+const beep = (f, len = .07, vol = .05) => audio && tone(f, audio.currentTime, len, "square", vol);
+
+// 生日快樂歌：[頻率, 拍數]
+const G = 392, A = 440, B = 493.88, C = 523.25, D = 587.33, E = 659.25, F = 698.46, G2 = 783.99;
+const SONG = [[G,.75],[G,.25],[A,1],[G,1],[C,1],[B,2],[G,.75],[G,.25],[A,1],[G,1],[D,1],[C,2],
+  [G,.75],[G,.25],[G2,1],[E,1],[C,1],[B,1],[A,2],[F,.75],[F,.25],[E,1],[C,1],[D,1],[C,3]];
+function playSong() {
+  stopSong();
+  if (!audio) return;
+  musicGain = audio.createGain();
+  musicGain.connect(audio.destination);
+  const beat = .5;
+  let t = audio.currentTime + .2;
+  for (const [f, n] of SONG) {
+    tone(f, t, n * beat * 1.3, "triangle", .2, musicGain);
+    tone(f * 2, t, n * beat * .8, "sine", .05, musicGain);
+    t += n * beat;
+  }
+  musicTimer = setTimeout(playSong, (t - audio.currentTime + 1.5) * 1000);
+  $("sound").textContent = "關掉音樂";
+}
+function stopSong() {
+  clearTimeout(musicTimer);
+  if (musicGain) { musicGain.disconnect(); musicGain = null; }
+  $("sound").textContent = "播放音樂";
+}
+$("sound").onclick = () => { if (musicGain) stopSong(); else { initAudio(); playSong(); } };
+document.addEventListener("visibilitychange", () => {
+  if (audio) document.hidden ? audio.suspend() : audio.resume();
+});
+
+/* ---------- 假駭客動畫（純動畫，不會碰手機任何資料） ---------- */
+function noise(len, vol) {
+  if (!audio) return;
+  const buf = audio.createBuffer(1, audio.sampleRate * len, audio.sampleRate), data = buf.getChannelData(0);
+  for (let i = 0; i < data.length; i++) data[i] = (Math.random() * 2 - 1) * (Math.sin(i / 900) > 0 ? 1 : .15);
+  const src = audio.createBufferSource(), g = audio.createGain();
+  src.buffer = buf; g.gain.value = vol;
+  src.connect(g).connect(audio.destination);
+  src.start();
+}
+// 讀取瀏覽器本來就公開的資訊，只顯示在畫面上，不會傳送或儲存
+async function deviceInfo() {
+  const ua = navigator.userAgent, ios = ua.match(/iPhone OS (\d+)/);
+  const name = ios ? "iPhone" : /iPad/.test(ua) ? "iPad" : /Android/.test(ua) ? "Android phone" : "computer";
+  const out = [
+    `device    ${name}`,
+    `screen    ${Math.round(screen.width * devicePixelRatio)} x ${Math.round(screen.height * devicePixelRatio)}`,
+    `language  ${navigator.language}`,
+    `time      ${new Date().toLocaleTimeString("en-GB")}`
+  ];
+  try {
+    const b = navigator.getBattery && await Promise.race([navigator.getBattery(), wait(300)]);
+    if (b) out.push(`battery   ${Math.round(b.level * 100)}%${b.charging ? " (charging)" : ""}`);
+  } catch (e) {}
+  return out;
+}
+async function crash() {
+  $("startLabel").textContent = "載入中…";
+  $("start").classList.add("loading");
+  $("start").disabled = true;
+  await wait(1300);
+  noise(.9, .12);
+  buzz([80, 40, 80, 40, 300]);
+  $("inbox").classList.add("tear");
+  await wait(900);
+  $("inbox").hidden = true;
+  document.body.style.background = "#000";
+  await wait(900);
+  document.body.style.background = "";
+  $("inbox").classList.remove("tear");
+  $("startLabel").textContent = "點一下看照片";
+  $("start").classList.remove("loading");
+  $("start").disabled = false;
+}
+
+async function runHack() {
+  const log = $("log");
+  log.replaceChildren();
+  $("breach").hidden = $("shots").hidden = $("dead").hidden = true;
+  $("hack").classList.remove("shake");
+  show("hack");
+  const row = cls => {
+    const d = document.createElement("div");
+    d.className = cls;
+    log.append(d);
+    log.scrollTop = log.scrollHeight;
+    return d;
+  };
+  const type = async (text, cls, ms) => {
+    const d = row(cls);
+    for (const ch of text) { d.textContent += ch; await wait(ms); }
+    log.scrollTop = log.scrollHeight;
+  };
+  await wait(500);
+  await type("remote session opened", "", 18);
+  for (const line of await deviceInfo()) { row("").textContent = line; beep(880, .04, .03); await wait(190); }
+  await wait(600);
+  for (const text of CARD.hackLines) {
+    await type(`[!] ${text}`, "warn", 35);
+    beep(300, .18, .06);
+    await wait(650);
+  }
+  // 以下只是顯示在畫面上的文字，不會執行任何東西
+  const shell = [
+    ["whoami", ["root"]],
+    ["ls -la /home/dad", ["drwx------  dad  plants/", "drwx------  dad  ski_gear/", "-rw-------  dad  bank.txt"]],
+    ["tar -czvf dad.tar.gz /home/dad", ["plants/bonsai_01.jpg", "plants/bonsai_02.jpg", "plants/watering.log", "ski_gear/helmet", "ski_gear/goggles", "ski_gear/snowboots", "bank.txt"]],
+    ["scp dad.tar.gz root@hacker:/loot", ["dad.tar.gz   27%  ███", "dad.tar.gz   64%  ███████", "dad.tar.gz  100%  ███████████"]],
+    ["history -c && exit", []]
+  ];
+  for (const [cmd, out] of shell) {
+    await type(`root@dad-phone:~# ${cmd}`, "cmd", 11);
+    beep(880, .05, .04);
+    await wait(130);
+    for (const line of out) { row("").textContent = line; log.scrollTop = log.scrollHeight; await wait(75); }
+  }
+  await wait(450);
+  // 「抓出」手機裡的照片：用的是卡片自己的照片
+  const have = CARD.photos.filter(p => p.src !== "photos/hacked.png" && [...$("card").querySelectorAll("img")].some(m => m.getAttribute("src") === p.src && m.naturalWidth));
+  for (const [i, p] of have.entries()) {
+    $("shots").firstChild.style.backgroundImage = `url("${p.src}")`;
+    $("shots").lastChild.textContent = `copying photos ${i + 1}/${have.length}\n/DCIM/Camera/IMG_${2041 + i * 387}.jpg`;
+    $("shots").hidden = false;
+    noise(.12, .07);
+    await wait(750);
+  }
+  $("breach").hidden = false;
+  $("hack").classList.add("shake");
+  buzz([200, 100, 200, 100, 400]);
+  for (let i = 0; i < 7; i++) { beep(i % 2 ? 330 : 520, .3, .07); await wait(480); }
+  $("dead").hidden = false; // 畫面全黑，像是手機掛了
+  await wait(1500);
+  try { if (document.fullscreenElement) await document.exitFullscreen(); } catch (e) {}
+
+  $("reveal").classList.remove("open", "out");
+  $("envelope").disabled = false;
+  show("reveal");
+}
+
+/* ---------- 卡片 ---------- */
+function buildCard() {
+  const d = new Date(), two = n => String(n).padStart(2, "0");
+  $("now").textContent = `今天 ${two(d.getHours())}:${two(d.getMinutes())}`;
+  $("pmDate").textContent = `${d.getFullYear()}.${d.getMonth() + 1}.${d.getDate()}`;
+  $("toName").textContent = CARD.envelopeName;
+  $("fromName").textContent = `${CARD.signature}　寄`;
+  $("safe").textContent = CARD.safeLine;
+  $("title").textContent = CARD.title.replace("，", "，\n");
+  $("closing").textContent = CARD.closing;
+  $("signature").textContent = CARD.signature;
+  for (const t of CARD.letter) {
+    const p = document.createElement("p");
+    p.textContent = t;
+    $("letter").append(p);
+  }
+  const paras = [...$("letter").children];
+  CARD.photos.forEach((ph, i) => {
+    const fig = document.createElement("figure"), img = new Image(), cap = document.createElement("figcaption");
+    img.alt = cap.textContent = ph.caption;
+    img.onerror = () => {
+      const box = document.createElement("div");
+      box.className = "empty";
+      box.textContent = `第 ${i + 1} 張照片放這裡`;
+      img.replaceWith(box);
+    };
+    img.src = ph.src;
+    fig.append(img, cap);
+    const para = ph.after && paras[ph.after - 1];
+    para ? para.after(fig) : $("photos").append(fig);
+  });
+}
+function openCard() {
+  show("card");
+  $("sound").hidden = false;
+  playSong();
+}
+function goFull() { // Android 會隱藏網址列；iPhone 不支援，會自動略過
+  try { const r = document.documentElement.requestFullscreen?.(); r && r.catch(() => {}); } catch (e) {}
+}
+$("start").onclick = async () => { initAudio(); goFull(); await crash(); runHack(); };
+$("envelope").onclick = async () => {
+  $("envelope").disabled = true;
+  $("reveal").classList.add("open");
+  await wait(calm ? 200 : 1050);
+  $("reveal").classList.add("out");
+  await wait(calm ? 0 : 780);
+  openCard();
+};
+$("replay").onclick = () => { stopSong(); $("sound").hidden = true; initAudio(); goFull(); runHack(); };
+
+buildCard();
+if (location.hash === "#card") openCard(); // 網址後面加 #card 可以直接看卡片，方便修改時預覽
+</script>
+</body>
+</html>
